@@ -512,3 +512,49 @@ OneDrive Prototype
 
 	  That avoids copying our temporary reviewer tests into your repository. The filename-case regression test would be
 	  useful to retain deliberately.
+Back Up Manager
+	[2026-11-23 08:36:31 ERR] System.Net.Http.HttpRequestException: An error occurred while sending the request.
+	 ---> System.IO.IOException: Unable to read data from the transport connection: An existing connection was forcibly closed by the remote host..
+	 ---> System.Net.Sockets.SocketException (10054): An existing connection was forcibly closed by the remote host.
+	   --- End of inner exception stack trace ---
+	   at System.Net.Sockets.Socket.AwaitableSocketAsyncEventArgs.ThrowException(SocketError error, CancellationToken cancellationToken)
+	   at System.Net.Sockets.Socket.AwaitableSocketAsyncEventArgs.System.Threading.Tasks.Sources.IValueTaskSource<System.Int32>.GetResult(Int16 token)
+	   at System.Net.Security.SslStream.EnsureFullTlsFrameAsync[TIOAdapter](CancellationToken cancellationToken, Int32 estimatedSize)
+	   at System.Runtime.CompilerServices.PoolingAsyncValueTaskMethodBuilder`1.StateMachineBox`1.System.Threading.Tasks.Sources.IValueTaskSource<TResult>.GetResult(Int16 token)
+	   at System.Net.Security.SslStream.ReadAsyncInternal[TIOAdapter](Memory`1 buffer, CancellationToken cancellationToken)
+	   at System.Runtime.CompilerServices.PoolingAsyncValueTaskMethodBuilder`1.StateMachineBox`1.System.Threading.Tasks.Sources.IValueTaskSource<TResult>.GetResult(Int16 token)
+	   at System.Net.Http.HttpConnection.SendAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+	   --- End of inner exception stack trace ---
+	   at Google.Apis.Http.ConfigurableMessageHandler.SendAsync(HttpRequestMessage request, CancellationToken cancellationToken)
+	   at System.Net.Http.HttpClient.<SendAsync>g__Core|83_0(HttpRequestMessage request, HttpCompletionOption completionOption, CancellationTokenSource cts, Boolean disposeCts, CancellationTokenSource pendingRequestsCts, CancellationToken originalCancellationToken)
+	   at Google.Apis.Upload.ResumableUpload`1.InitiateSessionAsync(CancellationToken cancellationToken)
+	   at Google.Apis.Upload.ResumableUpload.UploadAsync(CancellationToken cancellationToken)
+
+	[2026-11-23 13:42:45 ERR] The service drive has thrown an exception.
+	HttpStatusCode is InternalServerError.
+	Google.Apis.Requests.RequestError
+	The operation was successful, but there was an error preparing the response. [500]
+	Errors [
+		Message[The operation was successful, but there was an error preparing the response.] Location[ - ] Reason[responsePreparationFailure] Domain[global]
+	]
+
+	Google.GoogleApiException: The service drive has thrown an exception. HttpStatusCode is InternalServerError. The operation was successful, but there was an error preparing the response.
+	   at Google.Apis.Requests.ClientServiceRequest`1.ParseResponse(HttpResponseMessage response)
+	   at Google.Apis.Requests.ClientServiceRequest`1.Execute()
+	   at DigitalZenWorks.BackUp.Library.GoogleDrive.CreateFolder(String parent, String folderName) in C:\Users\JamesMc\Data\Clients\DigitalZenWorks\BackUpManager\SourceCode\BackUp.Library\GoogleDrive.cs:line 182
+	   at DigitalZenWorks.BackUp.Library.GoogleDrive.GetServerFolder(String driveParentId, String path, IList`1 serverFiles) in C:\Users\JamesMc\Data\Clients\DigitalZenWorks\BackUpManager\SourceCode\BackUp.Library\GoogleDrive.cs:line 452
+	   at DigitalZenWorks.BackUp.Library.GoogleServiceAccount.BackUp(String driveParentId, String path, IList`1 serverFiles, ICollection`1 excludes) in C:\Users\JamesMc\Data\Clients\DigitalZenWorks\BackUpManager\SourceCode\BackUp.Library\GoogleServiceAccount.cs:line 496
+
+		1. Implement Exponential Backoff (The Primary Fix)
+
+	[2026-11-24 01:52:16 ERR] System.UnauthorizedAccessException: Access to the path 'C:\Users\JamesMc\Data\Inbox\Clients\Data.Extras\Notes.txt' is denied.
+		at System.IO.Strategies.OSFileStreamStrategy..ctor(String path, FileMode mode, FileAccess access, FileShare share, FileOptions options, Int64 preallocationSize, Nullable`1 unixCreateMode)
+		at DigitalZenWorks.BackUp.Library.GoogleDrive.Upload(String folder, String filePath, String fileId) in C:\Users\JamesMc\Data\Clients\DigitalZenWorks\BackUpManager\SourceCode\BackUp.Library\GoogleDrive.cs:line 487
+Back Ups
+	[2026-11-25 17:36:57 ERR] System.UnauthorizedAccessException: Access to the path 'C:\Users\JamesMc\Data\Clients\ProjectArchive\JTS\FromOldPc\Chromium\chrlauncher.lng' is denied.
+		at Microsoft.Win32.SafeHandles.SafeFileHandle.CreateFile(String fullPath, FileMode mode, FileAccess access, FileShare share, FileOptions options)
+		at Microsoft.Win32.SafeHandles.SafeFileHandle.Open(String fullPath, FileMode mode, FileAccess access, FileShare share, FileOptions options, Int64 preallocationSize, Nullable`1 unixCreateMode)
+		at System.IO.Strategies.OSFileStreamStrategy..ctor(String path, FileMode mode, FileAccess access, FileShare share, FileOptions options, Int64 preallocationSize, Nullable`1 unixCreateMode)
+		at System.IO.Strategies.FileStreamHelpers.ChooseStrategyCore(String path, FileMode mode, FileAccess access, FileShare share, FileOptions options, Int64 preallocationSize, Nullable`1 unixCreateMode)
+		at System.IO.FileStream..ctor(String path, FileMode mode, FileAccess access, FileShare share, Int32 bufferSize, FileOptions options, Int64 preallocationSize)
+		at DigitalZenWorks.BackUp.Library.GoogleDrive.Upload(String folder, String filePath, String fileId) in C:\Users\JamesMc\Data\Clients\DigitalZenWorks\BackUpManager\SourceCode\BackUp.Library\GoogleDrive.cs:line 492
