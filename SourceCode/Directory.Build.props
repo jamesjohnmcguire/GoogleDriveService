@@ -5,6 +5,7 @@
 		<Company>Digital Zen Works</Company>
 		<Copyright>Copyright © 2017 - 2026 Digital Zen Works</Copyright>
 		<EnableNETAnalyzers>true</EnableNETAnalyzers>
+		<GenerateDocumentationFile>true</GenerateDocumentationFile>
 	</PropertyGroup>
 
 </Project>
