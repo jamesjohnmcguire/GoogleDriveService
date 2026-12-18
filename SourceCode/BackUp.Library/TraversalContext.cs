@@ -122,8 +122,8 @@ public class TraversalContext
 	/// existent path to evaluate.</param>
 	/// <param name="exclude">An Exclude object that supplies the path to
 	/// compare. Cannot be null.</param>
-	/// <returns>True if the paths match under the platform's comparison
-	/// rules; otherwise, false.</returns>
+	/// <returns><c>true</c> if the paths match under the platform's
+	/// comparison rules, or <c>false</c> otherwise.</returns>
 	internal static bool IsExcludeMatch(
 		[NotNull] string path,
 		[NotNull] Exclude exclude)

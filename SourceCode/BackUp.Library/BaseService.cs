@@ -32,9 +32,8 @@ public abstract class BaseService(
 	public Account Account { get => account; }
 
 	/// <summary>
-	/// Gets or Sets a value indicating whether to ignore abandoned files.
+	/// Gets or sets whether to skip removing abandoned remote items.
 	/// </summary>
-	/// <value>A value indicating whether to ignore abandoned files.</value>
 	public bool IgnoreAbandoned { get; set; }
 
 	/// <summary>
@@ -71,8 +70,9 @@ public abstract class BaseService(
 	/// <param name="path">The path of the item to process.</param>
 	/// <param name="excludes">The collection of excludes to check against. A
 	/// null collection applies no explicit exclusions.</param>
-	/// <returns>True if the item exists, is not a symbolic link or reparse
-	/// point, and has no matching exclusion; otherwise, false.</returns>
+	/// <returns><c>true</c> if the item should be processed. The result is
+	/// <c>false</c> for missing items, symbolic links, reparse points, or
+	/// items that match an exclusion.</returns>
 	internal static bool ShouldProcessItem(
 		string path, ICollection<Exclude> excludes)
 	{
@@ -128,7 +128,8 @@ public abstract class BaseService(
 	/// excluded from uploading.</remarks>
 	/// <param name="path">The path to remove.</param>
 	/// <param name="excludes">The collection of excludes.</param>
-	/// <returns>A value indicating whether to remove the item or not.</returns>
+	/// <returns><c>true</c> if the exclusion calls for remote removal, or
+	/// <c>false</c> if it keeps the item.</returns>
 	internal static bool ShouldRemoveItem(
 		string path, ICollection<Exclude> excludes)
 	{

@@ -30,10 +30,8 @@ public class Account
 	public AccountType AccountType { get; set; }
 
 	/// <summary>
-	/// Gets or sets a value indicating whether [check drive mappings].
+	/// Gets or sets whether to check drive mappings.
 	/// </summary>
-	/// <value><c>true</c> if [check drive mappings];
-	/// otherwise, <c>false</c>.</value>
 	public bool CheckDriveMappings { get; set; }
 
 	/// <summary>

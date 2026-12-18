@@ -113,7 +113,8 @@ public class GoogleDrive(ILogger<BackUpService> logger = null)
 	/// </summary>
 	/// <param name="credentialsFile">A file containing the
 	/// credentials information.</param>
-	/// <returns>True upon success,false otherwise.</returns>
+	/// <returns><c>true</c> if the Drive client was initialized, or
+	/// <c>false</c> if the credentials file was missing.</returns>
 	public async Task<bool> Authorize(string credentialsFile)
 	{
 		bool authorized = false;
@@ -311,7 +312,9 @@ public class GoogleDrive(ILogger<BackUpService> logger = null)
 	/// changed such.
 	/// </summary>
 	/// <param name="driveId">The drive id.</param>
-	/// <returns>Indicates whether the item was found or not.</returns>
+	/// <returns><c>true</c> if Google Drive returned the item. The result
+	/// is <c>false</c> if the lookup returned no item or reported an
+	/// API error.</returns>
 	public bool DoesDriveRootItemExist(string driveId)
 	{
 		bool found = false;

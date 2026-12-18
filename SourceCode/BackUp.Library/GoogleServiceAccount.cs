@@ -125,7 +125,8 @@ public class GoogleServiceAccount
 	/// Documentation:
 	/// https://developers.google.com/accounts/docs/OAuth2#serviceaccount.
 	/// </summary>
-	/// <returns>True upon success,false otherwise.</returns>
+	/// <returns><c>true</c> if the Drive client was initialized, or
+	/// <c>false</c> if setup failed and returned normally.</returns>
 	public async Task<bool> Authorize()
 	{
 		bool authenticated = false;
