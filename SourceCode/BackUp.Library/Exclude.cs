@@ -11,6 +11,9 @@ namespace DigitalZenWorks.BackUp.Library;
 /// <summary>
 /// The Exclude class represents an item that should be excluded from backup.
 /// </summary>
+/// <param name="path">The path to exclude.</param>
+/// <param name="keepOnRemote">Whether to keep an existing remote copy of the
+/// excluded item.</param>
 public class Exclude(string? path, bool keepOnRemote)
 {
 	/// <summary>

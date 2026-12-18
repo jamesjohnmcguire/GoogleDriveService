@@ -15,6 +15,9 @@ using Microsoft.Extensions.Logging;
 /// <summary>
 /// Account Service class.
 /// </summary>
+/// <param name="account">The account configuration for the service.</param>
+/// <param name="settings">The application settings used by the service.</param>
+/// <param name="logger">The optional logger for backup operations.</param>
 public abstract class BaseService(
 		Account account,
 		Settings settings,

@@ -17,6 +17,7 @@ using Newtonsoft.Json;
 /// <summary>
 /// Back up class.
 /// </summary>
+/// <param name="logger">The optional logger for backup operations.</param>
 public class BackUpService(ILogger<BackUpService> logger = null)
 	: IBackUpService
 {
