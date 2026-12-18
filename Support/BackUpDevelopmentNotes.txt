@@ -558,3 +558,23 @@ Back Ups
 		at System.IO.Strategies.FileStreamHelpers.ChooseStrategyCore(String path, FileMode mode, FileAccess access, FileShare share, FileOptions options, Int64 preallocationSize, Nullable`1 unixCreateMode)
 		at System.IO.FileStream..ctor(String path, FileMode mode, FileAccess access, FileShare share, Int32 bufferSize, FileOptions options, Int64 preallocationSize)
 		at DigitalZenWorks.BackUp.Library.GoogleDrive.Upload(String folder, String filePath, String fileId) in C:\Users\JamesMc\Data\Clients\DigitalZenWorks\BackUpManager\SourceCode\BackUp.Library\GoogleDrive.cs:line 492
+
+Code review design summary (main at 3a9fd04)
+
+GoogleServiceAccount combines filesystem traversal, exclusion policy, remote
+deletion, and Google Drive calls. That makes backup decisions hard to exercise
+in isolation and ties the workflow to one provider. The public
+IBackUpService.BackUp(path, destination) overload also implies an operation that
+only stores its arguments. Revisit that contract before using it for a second
+provider.
+
+Start by giving traversal and backup policy a small destination interface
+that can be tested against a fake. Exercise decisions to skip, upload, or
+delete before extending the interface for direct Google accounts, OneDrive,
+or Dropbox. Keep provider-specific authentication and API behavior behind
+that boundary.
+
+Return an outcome for each mapping, including the account, local source,
+remote destination, and failure or skip reason when applicable. The CLI can
+use those results for its exit status, and reporting can explain where a
+missing file was expected to go or why the mapping did not complete.

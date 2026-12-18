@@ -155,3 +155,50 @@ There is a portability issue: existing configuration and credential lookup code 
 For ongoing tracking, I recommend GitHub Issues. They handle bugs, features, maintenance, documentation, and investigation work, with discussions and links to PRs. GitHub’s overview
 ShowHelp Refactor Inner Functionality to GetVersionText
 CommandLineInstance Needs to be virtual and allow overrides, especially for validation
+
+Code review findings (main at 3a9fd04)
+Baseline: 103 tests passed locally on Windows. No live Drive operations.
+
+[P1][Bug][Open] Report failed uploads and incomplete backup runs.
+GoogleDrive.UploadCore discards IUploadProgress, and the retry loop treats a
+normal return as success even when the upload result reports failure. Check the
+result for both create and update, retry eligible failures, and propagate the
+final outcome. Report missing credentials, unsupported accounts, and failed
+mappings in the run summary. Return a nonzero CLI exit code for incomplete runs.
+Test returned upload failures, retry exhaustion, and partial run failures.
+
+[P1][Bug][Open] Prevent unintended permanent remote deletions.
+GoogleServiceAccount.RemoveExcludedItems compares names and parent paths
+case-insensitively. On a case-sensitive source, excluding Reports can also
+delete a distinct reports folder on Drive. Use consistent path matching across
+selection and cleanup. Exclusion cleanup also runs with --ignore-abandoned.
+Make the two deletion policies clear, and require an explicit policy for
+permanent removal. Preview the account and remote IDs before deleting, and
+avoid destructive decisions based on a single local directory snapshot.
+Test case-distinct names and the behavior of both deletion policies.
+
+[P1][Bug][Open] Allow backups when global exclusions are absent.
+Without Settings.json, SettingsManager returns a default Settings object with
+null GlobalExcludes. ProcessDriveMapping tries to copy the null collection,
+logs the exception, and skips the mapping. Normalize missing or null
+exclusions to an empty collection. Test the mapping entry point with missing
+settings, an omitted GlobalExcludes property, and an explicit null value.
+
+[P1][Bug][Open] Apply global file exclusions during upload selection.
+GoogleServiceAccount.BackUp uses the expanded exclusions for remote cleanup
+and child traversal, but passes the incoming exclusions to BackUpFiles. A
+global template such as secret.txt can match during cleanup and still upload.
+Use the same effective exclusions for cleanup, file selection, and traversal.
+Test that a globally excluded file is never uploaded or re-uploaded.
+
+[P2][Bug][Open] Require a complete listing and unambiguous Drive matches.
+GoogleDrive.GetFilesAsync can return partial results after a page fails.
+Callers can then create duplicates based on missing matches. GetFileInList
+takes the first name match regardless of item type or duplicate names.
+Propagate listing failures and check item type and ambiguity before writing.
+Test a failed later page and duplicate or wrong-type matches.
+
+[P2][Maintenance][Open] Align the CI SDK with the solution target.
+.github/workflows/dotnet.yml requests .NET 10 while the solution targets
+net11.0. Provision a compatible .NET 11 SDK explicitly and verify restore,
+build, and tests on Windows, Linux, and macOS.
