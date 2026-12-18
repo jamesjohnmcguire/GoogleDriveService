@@ -667,6 +667,20 @@ public class GoogleServiceAccount
 		return serviceAccountJsonFile;
 	}
 
+	/// <summary>
+	/// Checks a remote folder against local directories and drive mappings
+	/// before calling the Drive deletion helper.
+	/// </summary>
+	/// <param name="file">The remote item to check.</param>
+	/// <param name="path">The local parent directory path.</param>
+	/// <param name="subDirectories">The local child directory paths.</param>
+	/// <param name="driveMappings">The configured drive mapping paths.</param>
+	/// <param name="checkDriveMappings">Whether to also check the folder
+	/// against the configured drive mappings.</param>
+	/// <returns><c>true</c> if the deletion helper returned normally. The
+	/// helper can skip deletion for an item the account does not own. The
+	/// result is <c>false</c> if no deletion was requested or the helper
+	/// raised an API error.</returns>
 	private bool RemoveAbandonedFolder(
 		GoogleDriveFile file,
 		string path,

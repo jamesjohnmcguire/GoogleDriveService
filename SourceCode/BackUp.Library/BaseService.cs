@@ -122,7 +122,7 @@ public abstract class BaseService(
 	}
 
 	/// <summary>
-	/// Should remove item method.
+	/// Determines whether an excluded item should be removed remotely.
 	/// </summary>
 	/// <remarks>This method assumes the item has already been
 	/// excluded from uploading.</remarks>
@@ -174,6 +174,12 @@ public abstract class BaseService(
 		return exclude;
 	}
 
+	/// <summary>
+	/// Checks the filesystem entry for a link target or reparse point.
+	/// </summary>
+	/// <param name="path">The path of the entry to check.</param>
+	/// <returns><c>true</c> if the entry has a link target or is marked as
+	/// a reparse point, or <c>false</c> otherwise.</returns>
 	private static bool IsSymLink(string path)
 	{
 		bool isSymLink = false;
