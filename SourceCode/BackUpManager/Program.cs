@@ -28,8 +28,8 @@ internal static class Program
 	/// <summary>
 	/// The program's main entry point.
 	/// </summary>
-	/// <param name="arguments">An array of arguments passed to
-	/// the program.</param>
+	/// <param name="arguments">An array of arguments
+	/// passed to the program.</param>
 	/// <returns>A task indicating completion.</returns>
 	public static async Task Main(string[] arguments)
 	{

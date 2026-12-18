@@ -25,10 +25,8 @@ using GoogleDriveFile = Google.Apis.Drive.v3.Data.File;
 /// <summary>
 /// Google drive class.
 /// </summary>
-/// <remarks>
-/// Initializes a new instance of the
-/// <see cref="GoogleDrive"/> class.
-/// </remarks>
+/// <remarks>Initializes a new instance of the
+/// <see cref="GoogleDrive"/> class.</remarks>
 /// <param name="logger">The logger interface.</param>
 public class GoogleDrive(ILogger<BackUpService> logger = null)
 	: IDisposable
@@ -90,9 +88,8 @@ public class GoogleDrive(ILogger<BackUpService> logger = null)
 	}
 
 	/// <summary>
-	/// Sanitize file name method.  Currently, just removes '{' and '{'.
-	/// This is mainly used for logging, which tries to interpret
-	/// those sympbols.
+	/// Removes '{' and '}' from a file name before logging, where braces can
+	/// otherwise be interpreted as formatting symbols.
 	/// </summary>
 	/// <param name="fileName">The file name to sanitize.</param>
 	/// <returns>The sanitized file name.</returns>
@@ -114,8 +111,8 @@ public class GoogleDrive(ILogger<BackUpService> logger = null)
 	/// Documentation:
 	/// https://developers.google.com/accounts/docs/OAuth2#serviceaccount.
 	/// </summary>
-	/// <param name="credentialsFile">A file containing the credentials
-	/// information.</param>
+	/// <param name="credentialsFile">A file containing the
+	/// credentials information.</param>
 	/// <returns>True upon success,false otherwise.</returns>
 	public async Task<bool> Authorize(string credentialsFile)
 	{
@@ -309,9 +306,9 @@ public class GoogleDrive(ILogger<BackUpService> logger = null)
 	}
 
 	/// <summary>
-	/// The does the drive root item exist method.  This is used to determine
-	/// if the drive item exists, or if the drive has been deleted or
-	/// permissions changed such.
+	/// The does the drive root item exist method. This is used to determine if
+	/// the drive item exists, or if the drive has been deleted or permissions
+	/// changed such.
 	/// </summary>
 	/// <param name="driveId">The drive id.</param>
 	/// <returns>Indicates whether the item was found or not.</returns>

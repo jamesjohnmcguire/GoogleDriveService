@@ -23,8 +23,8 @@ using System.IO;
 /// traversal of file system paths is required, such as backup or
 /// synchronization processes. It offers methods to determine whether specific
 /// paths should be excluded based on defined criteria. This class assumes that
-/// callers handle path validation and symlink or reparse point resolution
-/// prior to invoking its methods.</remarks>
+/// callers handle path validation and symlink or reparse point resolution prior
+/// to invoking its methods.</remarks>
 public class TraversalContext
 {
 	private static readonly StringComparison PathComparison =
@@ -40,12 +40,12 @@ public class TraversalContext
 	/// </summary>
 	/// <param name="globalTemplates">A collection of global template strings
 	/// that define patterns for global excludes. These templates are typically
-	/// relative names that will be resolved to fully qualified paths during
-	/// traversal.</param>
+	/// relative names that will be resolved to fully qualified
+	/// paths during traversal.</param>
 	/// <param name="baseExcludes">A collection of base Exclude objects that
-	/// represent the initial set of excludes to be applied during traversal.
-	/// This collection may be null, in which case only global templates will
-	/// be considered for exclusion.</param>
+	/// represent the initial set of excludes to be applied during traversal. If
+	/// this collection is null, ExpandGlobalExcludes returns null without
+	/// expanding global templates.</param>
 	public TraversalContext(
 		ICollection<string> globalTemplates,
 		ICollection<Exclude> baseExcludes)
@@ -59,18 +59,17 @@ public class TraversalContext
 	/// returning a new list with all global excludes resolved to fully
 	/// qualified paths.
 	/// </summary>
-	/// <remarks>
-	/// This method is intended to be called once per directory as the
-	/// traversal descends the tree. Each global exclude — typically a
-	/// relative name such as "obj" or "node_modules" — is resolved to a
-	/// fully qualified path by combining it with the current directory path.
-	/// Non-global excludes are passed through unchanged.
-	/// </remarks>
+	/// <remarks>This method is intended to be called once per directory as the
+	/// traversal descends the tree. Each global exclude — typically a relative
+	/// name such as "obj" or "node_modules" — is resolved to a fully qualified
+	/// path by combining it with the current directory path. Non-global
+	/// excludes are passed through unchanged.</remarks>
 	/// <param name="currentPath">The fully qualified path of the directory
-	/// currently being traversed. Global excludes are resolved relative to
-	/// this path.</param>
+	/// currently being traversed. Global excludes are resolved
+	/// relative to this path.</param>
 	/// <returns>A new collection of excludes with global entries resolved to
-	/// fully qualified paths.</returns>
+	/// fully qualified paths, or null when the base
+	/// excludes collection is null.</returns>
 	public ICollection<Exclude>? ExpandGlobalExcludes(string currentPath)
 	{
 		List<Exclude>? expandedExcludes = null;
@@ -98,9 +97,8 @@ public class TraversalContext
 	}
 
 	/// <summary>
-	/// Determines whether the specified path matches the exclusion criteria
-	/// defined by the given Exclude object and is of an allowed exclusion
-	/// type.
+	/// Determines whether the specified path exactly matches the exclusion
+	/// path, ignoring case on Windows and using ordinal comparison elsewhere.
 	/// </summary>
 	/// <remarks>
 	/// This is a low-level matching primitive intended to be called from
@@ -120,12 +118,12 @@ public class TraversalContext
 	/// This method is concerned only with matching — it makes no policy
 	/// decisions about how to handle a match or non-match.
 	/// </remarks>
-	/// <param name="path">The fully qualified, existent path to
-	/// evaluate.</param>
-	/// <param name="exclude">An Exclude object that defines the exclusion
-	/// criteria, including the path and exclusion type. Cannot be null.</param>
-	/// <returns>true if the path matches the exclusion criteria and the
-	/// exclusion type is allowed; otherwise, false.</returns>
+	/// <param name="path">The fully qualified,
+	/// existent path to evaluate.</param>
+	/// <param name="exclude">An Exclude object that supplies the path to
+	/// compare. Cannot be null.</param>
+	/// <returns>True if the paths match under the platform's comparison
+	/// rules; otherwise, false.</returns>
 	internal static bool IsExcludeMatch(
 		[NotNull] string path,
 		[NotNull] Exclude exclude)
@@ -141,20 +139,19 @@ public class TraversalContext
 	}
 
 	/// <summary>
-	/// Normalizes the specified file or directory path and returns a fully
-	/// qualified path if the path exists.
+	/// Expands environment variables and returns a fully qualified file or
+	/// directory path without checking whether it exists.
 	/// </summary>
-	/// <remarks>If the provided path is not fully qualified, it is converted
-	/// to an absolute path using the current working directory. The method
-	/// returns null if the path does not exist or if the input is null, empty,
-	/// or consists only of whitespace.</remarks>
-	/// <param name="path">The path to normalize. This can be a relative or
-	/// absolute path. The value must not be null, empty, or whitespace.
-	/// </param>
-	/// <param name="rootPath">The root path to use for resolving relative
-	/// paths.</param>
-	/// <returns>A fully qualified path as a string if the specified path
-	/// exists; otherwise, null.</returns>
+	/// <remarks>Relative paths are resolved against rootPath when it is
+	/// supplied, or the current working directory otherwise. The method returns
+	/// null for null, empty, or whitespace input. Invalid paths can raise
+	/// exceptions from the path APIs.</remarks>
+	/// <param name="path">The relative or absolute path to normalize. Null,
+	/// empty, and whitespace values return null.</param>
+	/// <param name="rootPath">The root path to use for
+	/// resolving relative paths.</param>
+	/// <returns>The fully qualified path, or null for null, empty,
+	/// or whitespace input.</returns>
 	internal static string? NormalizePath(
 		string? path, string? rootPath = null)
 	{

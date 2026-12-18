@@ -22,10 +22,8 @@ using GoogleDriveFile = Google.Apis.Drive.v3.Data.File;
 /// <summary>
 /// Google service account class.
 /// </summary>
-/// <remarks>
-/// Initializes a new instance of the
-/// <see cref="GoogleServiceAccount"/> class.
-/// </remarks>
+/// <remarks>Initializes a new instance of the
+/// <see cref="GoogleServiceAccount"/> class.</remarks>
 public class GoogleServiceAccount
 	: BaseService, IDisposable
 {
@@ -182,8 +180,8 @@ public class GoogleServiceAccount
 	/// <param name="subDirectories">The sub directories.</param>
 	/// <param name="driveMappings">The drive mappings.</param>
 	/// <param name="serverFiles">The server files.</param>
-	/// <param name="checkDriveMappings">Indicates whether or not to check
-	/// the drive mappings.</param>
+	/// <param name="checkDriveMappings">Indicates whether or not to
+	/// check the drive mappings.</param>
 	/// <returns>The amount of files removed.</returns>
 	public int RemoveAbandonedFolders(
 		string path,
@@ -215,7 +213,9 @@ public class GoogleServiceAccount
 		return removedFilesCount;
 	}
 
-	/// <summary>Finds a credential file without reading its contents.</summary>
+	/// <summary>
+	/// Finds a credential file without reading its contents.
+	/// </summary>
 	/// <param name="directory">The credential directory.</param>
 	/// <param name="fileName">The credential filename.</param>
 	/// <returns>The existing file path, or null.</returns>
@@ -236,14 +236,14 @@ public class GoogleServiceAccount
 	}
 
 	/// <summary>
-	/// Synchronizes the specified local directory with its corresponding
-	/// Google Drive folder based on the provided drive mapping configuration.
+	/// Synchronizes the specified local directory with its corresponding Google
+	/// Drive folder based on the provided drive mapping configuration.
 	/// </summary>
-	/// <remarks>This method checks for files and directories present in the
-	/// specified Google Drive folder and updates the local directory
-	/// accordingly. It removes any local directories that are no longer
-	/// present on Google Drive and backs up files from Google Drive to the
-	/// local path. Exceptions encountered during processing are logged and not
+	/// <remarks>This method reads the destination folder's contents and backs
+	/// up local files and directories to Google Drive. Exclusions and the
+	/// abandoned-item policy control which remote items are retained or
+	/// removed. A missing local directory is reported instead of backed up.
+	/// Exceptions covered by the method's catch filter are logged without being
 	/// propagated to the caller.</remarks>
 	/// <param name="driveMapping">The drive mapping configuration that
 	/// specifies the Google Drive parent folder ID, the local path to

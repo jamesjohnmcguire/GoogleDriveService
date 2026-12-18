@@ -24,7 +24,7 @@ public interface IBackUpService
 	/// Back up method.
 	/// </summary>
 	/// <param name="path">The path to back up.</param>
-	/// <param name="serviceDestinationId">A service specific
-	/// identifier for the destination.</param>
+	/// <param name="serviceDestinationId">A service specific identifier
+	/// for the destination.</param>
 	public void BackUp(string path, string serviceDestinationId);
 }

@@ -32,8 +32,8 @@ public class BackUpService(ILogger<BackUpService> logger = null)
 	public bool IgnoreAbandoned { get; set; }
 
 	/// <summary>
-	/// Gets or sets the application settings that configure the behavior of
-	/// the application.
+	/// Gets or sets the application settings that configure the behavior of the
+	/// application.
 	/// </summary>
 	/// <remarks>This property allows for the retrieval and modification of
 	/// settings that affect application functionality. Changes to the settings
@@ -75,8 +75,8 @@ public class BackUpService(ILogger<BackUpService> logger = null)
 	/// Back up method.
 	/// </summary>
 	/// <param name="path">The path to back up.</param>
-	/// <param name="serviceDestinationId">A service specific
-	/// identifier for the destination.</param>
+	/// <param name="serviceDestinationId">A service specific identifier
+	/// for the destination.</param>
 	public void BackUp(string path, string serviceDestinationId)
 	{
 		this.path = path;

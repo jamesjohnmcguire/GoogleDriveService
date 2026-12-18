@@ -52,11 +52,9 @@ public abstract class BaseService(
 	}
 
 	/// <summary>
-	/// Gets or sets the traversal context, which provides information about
-	/// the traversal state during backup operations. This context may include
-	/// details such as the current directory being processed, the depth of
-	/// traversal, and any relevant metadata needed for decision-making during
-	/// the backup process.
+	/// Gets or sets the traversal context used to expand exclusion templates
+	/// relative to each directory during backup. The context holds global
+	/// templates and base exclusions; it does not track traversal depth.
 	/// </summary>
 	protected TraversalContext? TraversalContext
 	{
@@ -71,10 +69,10 @@ public abstract class BaseService(
 	/// <remarks>At the point of this method being called, path should be an
 	/// existing valid, fully qualified path.</remarks>
 	/// <param name="path">The path of the item to process.</param>
-	/// <param name="excludes">The collection of excludes to check
-	/// against. This should not be null.</param>
-	/// <returns>True if the item should be processed;
-	/// false if it is explicitly excluded.</returns>
+	/// <param name="excludes">The collection of excludes to check against. A
+	/// null collection applies no explicit exclusions.</param>
+	/// <returns>True if the item exists, is not a symbolic link or reparse
+	/// point, and has no matching exclusion; otherwise, false.</returns>
 	internal static bool ShouldProcessItem(
 		string path, ICollection<Exclude> excludes)
 	{
@@ -126,12 +124,11 @@ public abstract class BaseService(
 	/// <summary>
 	/// Should remove item method.
 	/// </summary>
-	/// <remarks>This method assumes the item has already been excluded
-	/// from uploading.</remarks>
+	/// <remarks>This method assumes the item has already been
+	/// excluded from uploading.</remarks>
 	/// <param name="path">The path to remove.</param>
 	/// <param name="excludes">The collection of excludes.</param>
-	/// <returns>A value indicating whether to remove the item
-	/// or not.</returns>
+	/// <returns>A value indicating whether to remove the item or not.</returns>
 	internal static bool ShouldRemoveItem(
 		string path, ICollection<Exclude> excludes)
 	{

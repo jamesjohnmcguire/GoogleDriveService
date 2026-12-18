@@ -15,13 +15,13 @@ using NUnit.Framework;
 
 /// <summary>
 /// Provides a suite of unit tests for verifying the behavior of the
-/// TraversalContext class, focusing on exclusion logic for file and
-/// directory paths.
+/// TraversalContext class, focusing on exclusion logic for file and directory
+/// paths.
 /// </summary>
 /// <remarks>This test class includes tests that validate exclusion matching,
-/// case sensitivity, type filtering, and global exclusion handling. The tests
-/// ensure that TraversalContext correctly identifies paths to exclude based on
-/// various criteria and platform-specific behaviors.</remarks>
+/// case sensitivity, path normalization, and global exclusion handling. The
+/// tests ensure that TraversalContext correctly identifies paths to exclude
+/// based on various criteria and platform-specific behaviors.</remarks>
 [TestFixture]
 internal sealed class TraversalContextTests
 {
@@ -41,8 +41,8 @@ internal sealed class TraversalContextTests
 	/// </summary>
 	/// <remarks>This method is executed once before any tests in the fixture
 	/// are run. It prepares a unique temporary directory and settings file to
-	/// ensure test isolation and consistent configuration across test
-	/// runs.</remarks>
+	/// ensure test isolation and consistent
+	/// configuration across test runs.</remarks>
 	[OneTimeSetUp]
 	public void OneTimeSetUp()
 	{
@@ -99,9 +99,9 @@ internal sealed class TraversalContextTests
 	/// Initializes the test environment by setting up temporary file paths for
 	/// client data and object storage before each test is run.
 	/// </summary>
-	/// <remarks>This method is executed before each test to ensure a
-	/// consistent and isolated environment. It creates temporary directories
-	/// for storing client data and objects, which are used during the
+	/// <remarks>This method is executed before each test to ensure a consistent
+	/// and isolated environment. It creates temporary directories for storing
+	/// client data and objects, which are used during the
 	/// execution of the tests.</remarks>
 	[SetUp]
 	public void SetUp()
@@ -138,13 +138,13 @@ internal sealed class TraversalContextTests
 	}
 
 	/// <summary>
-	/// Cleans up resources by deleting the temporary directory used during
-	/// test execution, if it exists.
+	/// Cleans up resources by deleting the temporary directory used during test
+	/// execution, if it exists.
 	/// </summary>
 	/// <remarks>This method is typically called after each test to ensure that
 	/// any temporary files or directories created during the test are removed.
-	/// This helps prevent clutter and avoids interference with subsequent
-	/// tests by maintaining a clean test environment.</remarks>
+	/// This helps prevent clutter and avoids interference with subsequent tests
+	/// by maintaining a clean test environment.</remarks>
 	[TearDown]
 	public void TearDown()
 	{
@@ -159,8 +159,8 @@ internal sealed class TraversalContextTests
 	// ------------------------------------------------------------------------
 
 	/// <summary>
-	/// Verifies that the exclusion logic does not incorrectly match a path
-	/// that should not be excluded when using subdirectory exclusion criteria.
+	/// Verifies that the exclusion logic does not incorrectly match a path that
+	/// should not be excluded when using subdirectory exclusion criteria.
 	/// </summary>
 	/// <remarks>This test ensures that the traversal context correctly
 	/// identifies non-matching paths.</remarks>
@@ -175,12 +175,12 @@ internal sealed class TraversalContextTests
 	}
 
 	/// <summary>
-	/// Verifies that an exact path matchreturns true when evaluated by the
+	/// Verifies that an exact path match returns true when evaluated by the
 	/// traversal context.
 	/// </summary>
-	/// <remarks>This test ensures that the exclusion logic correctly
-	/// identifies an exact match for a subdirectory path as a valid exclusion
-	/// according to the specified rules.</remarks>
+	/// <remarks>This test ensures that the exclusion logic correctly identifies
+	/// an exact match for a subdirectory path as a valid exclusion according to
+	/// the specified rules.</remarks>
 	[Test]
 	public void IsExcludeMatchExactPathMatchReturnsTrue()
 	{
@@ -265,11 +265,10 @@ internal sealed class TraversalContextTests
 	/// expanded to its full path when processed by the ExpandGlobalExcludes
 	/// method.
 	/// </summary>
-	/// <remarks>This test ensures that the ExpandGlobalExcludes method
-	/// resolves relative paths in global exclude entries based on the provided
-	/// temporary directory, resulting in the expected absolute path. It
-	/// validates correct path expansion behavior for global excludes.
-	/// </remarks>
+	/// <remarks>This test ensures that the ExpandGlobalExcludes method resolves
+	/// relative paths in global exclude entries based on the provided temporary
+	/// directory, resulting in the expected absolute path. It validates correct
+	/// path expansion behavior for global excludes.</remarks>
 	[Test]
 	public void ExpandGlobalExcludesRelativePathExpanded()
 	{
@@ -303,11 +302,10 @@ internal sealed class TraversalContextTests
 	/// expanded to its full path when processed by the ExpandGlobalExcludes
 	/// method.
 	/// </summary>
-	/// <remarks>This test ensures that the ExpandGlobalExcludes method
-	/// resolves relative paths in global exclude entries based on the provided
-	/// temporary directory, resulting in the expected absolute path. It
-	/// validates correct path expansion behavior for global excludes.
-	/// </remarks>
+	/// <remarks>This test ensures that the ExpandGlobalExcludes method resolves
+	/// relative paths in global exclude entries based on the provided temporary
+	/// directory, resulting in the expected absolute path. It validates correct
+	/// path expansion behavior for global excludes.</remarks>
 	[Test]
 	public void ExpandGlobalExcludesRelativePathExpandedWithDefaults()
 	{
@@ -337,12 +335,12 @@ internal sealed class TraversalContextTests
 	}
 
 	/// <summary>
-	/// Verifies that expanding global excludes preserves the absolute path of
-	/// a global exclude entry.
+	/// Verifies that expanding global excludes preserves the absolute path of a
+	/// global exclude entry.
 	/// </summary>
 	/// <remarks>This test ensures that when an absolute path is specified as a
-	/// global exclude, the expansion process maintains the path as absolute
-	/// and does not alter its format. This is important for correct exclusion
+	/// global exclude, the expansion process maintains the path as absolute and
+	/// does not alter its format. This is important for correct exclusion
 	/// behavior when working with file system paths.</remarks>
 	[Test]
 	public void ExpandGlobalExcludesAbsolutePathIsKept()
@@ -370,12 +368,12 @@ internal sealed class TraversalContextTests
 	}
 
 	/// <summary>
-	/// Verifies that expanding global excludes preserves the absolute path of
-	/// a global exclude entry.
+	/// Verifies that expanding global excludes preserves the absolute path of a
+	/// global exclude entry.
 	/// </summary>
 	/// <remarks>This test ensures that when an absolute path is specified as a
-	/// global exclude, the expansion process maintains the path as absolute
-	/// and does not alter its format. This is important for correct exclusion
+	/// global exclude, the expansion process maintains the path as absolute and
+	/// does not alter its format. This is important for correct exclusion
 	/// behavior when working with file system paths.</remarks>
 	[Test]
 	public void ExpandGlobalExcludesAbsolutePathIsKeptWithDefaults()
@@ -402,14 +400,14 @@ internal sealed class TraversalContextTests
 	}
 
 	/// <summary>
-	/// Verifies that the ExpandGlobalExcludes method correctly expands
-	/// multiple global excludes and returns all expected excludes for the
-	/// specified directory.
+	/// Verifies that the ExpandGlobalExcludes method correctly expands multiple
+	/// global excludes and returns all expected excludes for the specified
+	/// directory.
 	/// </summary>
 	/// <remarks>This test ensures that when multiple global excludes are
-	/// provided, the method returns a list containing all of them. It is
-	/// useful for validating that the exclude expansion logic accounts for all
-	/// global entries as intended.</remarks>
+	/// provided, the method returns a list containing all of them. It is useful
+	/// for validating that the exclude expansion logic accounts for all global
+	/// entries as intended.</remarks>
 	[Test]
 	public void ExpandGlobalExcludesAllExpanded()
 	{
@@ -430,14 +428,14 @@ internal sealed class TraversalContextTests
 	}
 
 	/// <summary>
-	/// Verifies that the ExpandGlobalExcludes method correctly expands
-	/// multiple global excludes and returns all expected excludes for the
-	/// specified directory.
+	/// Verifies that the ExpandGlobalExcludes method correctly expands multiple
+	/// global excludes and returns all expected excludes for the specified
+	/// directory.
 	/// </summary>
 	/// <remarks>This test ensures that when multiple global excludes are
-	/// provided, the method returns a list containing all of them. It is
-	/// useful for validating that the exclude expansion logic accounts for all
-	/// global entries as intended.</remarks>
+	/// provided, the method returns a list containing all of them. It is useful
+	/// for validating that the exclude expansion logic accounts for all global
+	/// entries as intended.</remarks>
 	[Test]
 	public void ExpandGlobalExcludesAllExpandedWithDefaults()
 	{
@@ -477,7 +475,8 @@ internal sealed class TraversalContextTests
 	}
 
 	/// <summary>
-	/// The normalize path non-existing directory returns true test.
+	/// Verifies that a nonexistent directory still resolves to a fully
+	/// qualified path.
 	/// </summary>
 	[Test]
 	public void NormalizePathNonExistingDirectoryReturnsTrue()
@@ -492,7 +491,8 @@ internal sealed class TraversalContextTests
 	}
 
 	/// <summary>
-	/// The normalize path non-existing file returns true test.
+	/// Verifies that a nonexistent file still resolves to a fully qualified
+	/// path.
 	/// </summary>
 	[Test]
 	public void NormalizePathNonExistingFileReturnsTrue()

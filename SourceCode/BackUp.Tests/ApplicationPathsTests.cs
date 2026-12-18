@@ -11,13 +11,17 @@ using System.IO;
 using BackUpManager;
 using NUnit.Framework;
 
-/// <summary>Checks application paths using isolated local files.</summary>
+/// <summary>
+/// Checks application paths using isolated local files.
+/// </summary>
 [TestFixture]
 internal sealed class ApplicationPathsTests
 {
 	private string root = string.Empty;
 
-	/// <summary>Chooses a unique, initially absent data root.</summary>
+	/// <summary>
+	/// Chooses a unique, initially absent data root.
+	/// </summary>
 	[SetUp]
 	public void SetUp()
 	{
@@ -25,7 +29,9 @@ internal sealed class ApplicationPathsTests
 		root = Path.Combine(Path.GetTempPath(), "Backup Tests 日本語", name);
 	}
 
-	/// <summary>Removes only files created by this test.</summary>
+	/// <summary>
+	/// Removes only files created by this test.
+	/// </summary>
 	[TearDown]
 	public void TearDown()
 	{
@@ -37,7 +43,9 @@ internal sealed class ApplicationPathsTests
 		}
 	}
 
-	/// <summary>Resolves absent data roots without filesystem writes.</summary>
+	/// <summary>
+	/// Resolves absent data roots without filesystem writes.
+	/// </summary>
 	[Test]
 	public void ResolvingMissingRootDoesNotCreateDirectory()
 	{
@@ -50,7 +58,9 @@ internal sealed class ApplicationPathsTests
 		Assert.That(exists, Is.False);
 	}
 
-	/// <summary>Prevents an unavailable root becoming a relative path.</summary>
+	/// <summary>
+	/// Prevents an unavailable root becoming a relative path.
+	/// </summary>
 	/// <param name="directory">The unusable root.</param>
 	[TestCase("")]
 	[TestCase(" ")]
@@ -61,7 +71,9 @@ internal sealed class ApplicationPathsTests
 			() => ApplicationPaths.GetDataDirectory(directory));
 	}
 
-	/// <summary>Uses the same platform location for configuration and accounts.</summary>
+	/// <summary>
+	/// Uses the same platform location for configuration and accounts.
+	/// </summary>
 	[Test]
 	public void ConfigurationAndAccountsUsePlatformDataDirectory()
 	{
@@ -75,7 +87,9 @@ internal sealed class ApplicationPathsTests
 		Assert.That(Configuration.GetDefaultDataLocation(), Is.EqualTo(expected));
 	}
 
-	/// <summary>Finds configuration and credential files with native paths.</summary>
+	/// <summary>
+	/// Finds configuration and credential files with native paths.
+	/// </summary>
 	[Test]
 	public void FindsConfigurationAndCredentialsInApplicationDirectory()
 	{
@@ -95,7 +109,9 @@ internal sealed class ApplicationPathsTests
 		Assert.That(actualCredential, Is.EqualTo(credential));
 	}
 
-	/// <summary>Retains a remote folder that has a matching local folder.</summary>
+	/// <summary>
+	/// Retains a remote folder that has a matching local folder.
+	/// </summary>
 	[Test]
 	public void ExistingLocalFolderIsNotConsideredAbandoned()
 	{

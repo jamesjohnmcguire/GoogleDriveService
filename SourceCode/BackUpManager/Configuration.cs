@@ -16,14 +16,13 @@ using DigitalZenWorks.CommandLine.Commands;
 internal static class Configuration
 {
 	/// <summary>
-	/// Retrieves the configuration file path based on the specified
-	/// command.
+	/// Retrieves the configuration file path based on the specified command.
 	/// </summary>
-	/// <param name="command">The command containing options that may
-	/// specify a configuration file path.</param>
+	/// <param name="command">The command containing options that may specify a
+	/// configuration file path.</param>
 	/// <returns>The path to the configuration file. If the command includes a
-	/// "config" option, its parameter is returned;
-	/// otherwise, the default configuration file path is returned.</returns>
+	/// "config" option, its parameter is returned; otherwise, the default
+	/// configuration file path is returned.</returns>
 	public static string GetConfigurationFile(Command command)
 	{
 		string location;
@@ -61,10 +60,10 @@ internal static class Configuration
 	/// Gets the default data location for the application.
 	/// </summary>
 	/// <remarks>The method constructs the path by combining the user's
-	/// application data folder with a subdirectory specific to the
-	/// application.</remarks>
-	/// <returns>A string representing the path to the default data
-	/// directory for the application, located within the user's
+	/// application data folder with a subdirectory
+	/// specific to the application.</remarks>
+	/// <returns>A string representing the path to the default data directory
+	/// for the application, located within the user's
 	/// application data folder.</returns>
 	public static string GetDefaultDataLocation()
 	{
@@ -73,7 +72,9 @@ internal static class Configuration
 		return defaultDataLocation;
 	}
 
-	/// <summary>Finds the configuration in the supplied data directory.</summary>
+	/// <summary>
+	/// Finds the configuration in the supplied data directory.
+	/// </summary>
 	/// <param name="accountsPath">The application data directory.</param>
 	/// <returns>The existing configuration path, or null.</returns>
 	internal static string FindConfigurationFile(string accountsPath)

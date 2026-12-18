@@ -9,10 +9,14 @@ namespace DigitalZenWorks.BackUp.Library;
 using System;
 using System.IO;
 
-/// <summary>Resolves application paths without creating directories.</summary>
+/// <summary>
+/// Resolves application paths without creating directories.
+/// </summary>
 public static class ApplicationPaths
 {
-	/// <summary>Gets the platform-specific application data directory.</summary>
+	/// <summary>
+	/// Gets the platform-specific application data directory.
+	/// </summary>
 	/// <returns>The application data directory.</returns>
 	public static string GetDataDirectory()
 	{
@@ -25,7 +29,8 @@ public static class ApplicationPaths
 		return directory;
 	}
 
-	/// <summary>Gets a file path within the application data directory.
+	/// <summary>
+	/// Gets a file path within the application data directory.
 	/// </summary>
 	/// <param name="fileName">The application data filename.</param>
 	/// <returns>The file path.</returns>
@@ -37,10 +42,11 @@ public static class ApplicationPaths
 		return path;
 	}
 
-	/// <summary>Combines an application data root with the application name.
+	/// <summary>
+	/// Combines an application data root with the application name.
 	/// </summary>
-	/// <param name="baseDirectory">The platform's application data root.
-	/// </param>
+	/// <param name="baseDirectory">The platform's
+	/// application data root.</param>
 	/// <returns>The application data directory.</returns>
 	internal static string GetDataDirectory(string baseDirectory)
 	{

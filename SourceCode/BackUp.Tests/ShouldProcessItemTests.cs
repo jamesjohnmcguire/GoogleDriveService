@@ -30,8 +30,8 @@ internal sealed class ShouldProcessItemTests
 	/// </summary>
 	/// <remarks>This method is executed once before any tests in the test
 	/// fixture. It sets up OS-agnostic paths for test data and dependencies,
-	/// ensuring that the necessary directory structure exists for subsequent
-	/// tests.</remarks>
+	/// ensuring that the necessary directory structure exists
+	/// for subsequent tests.</remarks>
 	[OneTimeSetUp]
 	public void OneTimeSetUp()
 	{
@@ -46,8 +46,8 @@ internal sealed class ShouldProcessItemTests
 	}
 
 	/// <summary>
-	/// Performs cleanup operations after all tests in the test fixture have
-	/// run by deleting temporary directories used during testing.
+	/// Performs cleanup operations after all tests in the test fixture have run
+	/// by deleting temporary directories used during testing.
 	/// </summary>
 	/// <remarks>This method is intended to be used as a one-time teardown in
 	/// test fixtures to ensure that any temporary files or directories created
@@ -200,12 +200,11 @@ internal sealed class ShouldProcessItemTests
 	}
 
 	/// <summary>
-	/// The relative excludes sub-directory excludes caller responsibility
-	/// test.
+	/// The relative excludes sub-directory excludes caller responsibility test.
 	/// </summary>
 	/// <remarks>This test documents that ShouldProcessItem evaluates each item
 	/// in isolation. A subfolder of an excluded folder is NOT automatically
-	/// excluded — the caller must honour the false result  on the parent and
+	/// excluded — the caller must honour the false result on the parent and
 	/// not recurse into it.</remarks>
 	[Test]
 	public void ExcludeInMiddleOfPathReturnsTrue()

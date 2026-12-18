@@ -13,8 +13,7 @@ using DigitalZenWorks.BackUp.Library;
 using NUnit.Framework;
 
 /// <summary>
-/// Provides unit tests for the ShouldRemoveItem method under various
-/// scenarios.
+/// Provides unit tests for the ShouldRemoveItem method under various scenarios.
 /// </summary>
 [TestFixture]
 internal sealed class ShouldRemoveItemTests

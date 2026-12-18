@@ -18,10 +18,10 @@ using NUnit.Framework;
 /// property accessors, and exclude expansion methods under various scenarios.
 /// </summary>
 /// <remarks>These tests ensure that the DriveMapping class correctly handles
-/// edge cases such as null or empty exclude lists, relative and absolute
-/// paths, wildcard expansions, and regression scenarios involving multiple
-/// wildcards. The fixture uses a temporary directory for isolation and cleanup
-/// between tests.</remarks>
+/// edge cases such as null or empty exclude lists, relative and absolute paths,
+/// wildcard expansions, and regression scenarios involving multiple wildcards.
+/// The fixture uses a temporary directory for isolation and
+/// cleanup between tests.</remarks>
 [TestFixture]
 internal sealed class DriveMappingTests
 {
@@ -62,13 +62,13 @@ internal sealed class DriveMappingTests
 	}
 
 	/// <summary>
-	/// Cleans up resources by deleting the temporary directory used during
-	/// test execution, if it exists.
+	/// Cleans up resources by deleting the temporary directory used during test
+	/// execution, if it exists.
 	/// </summary>
 	/// <remarks>This method is typically called after each test to ensure that
 	/// any temporary files or directories created during the test are removed.
-	/// This helps prevent clutter and avoids interference with subsequent
-	/// tests by maintaining a clean test environment.</remarks>
+	/// This helps prevent clutter and avoids interference with subsequent tests
+	/// by maintaining a clean test environment.</remarks>
 	[TearDown]
 	public void TearDown()
 	{
@@ -101,8 +101,8 @@ internal sealed class DriveMappingTests
 	}
 
 	/// <summary>
-	/// Verifies that the Path property of the DriveMapping class can be set
-	/// and subsequently retrieved correctly.
+	/// Verifies that the Path property of the DriveMapping class can be set and
+	/// subsequently retrieved correctly.
 	/// </summary>
 	/// <remarks>This test ensures that assigning a value to the Path property
 	/// results in the property returning the expected value, confirming proper
@@ -114,14 +114,14 @@ internal sealed class DriveMappingTests
 	}
 
 	/// <summary>
-	/// Verifies that the DriveParentFolderId property of the DriveMapping
-	/// class can be set and retrieved as expected.
+	/// Verifies that the DriveParentFolderId property of the DriveMapping class
+	/// can be set and retrieved as expected.
 	/// </summary>
 	/// <remarks>This test ensures that assigning a value to the
 	/// DriveParentFolderId property correctly stores the identifier and that
 	/// the property returns the assigned value. Use this test to confirm the
-	/// integrity of property accessors for folder hierarchy management.
-	/// </remarks>
+	/// integrity of property accessors for folder
+	/// hierarchy management.</remarks>
 	[Test]
 	public void DriveParentFolderIdSetAndRetrieved()
 	{
@@ -171,8 +171,8 @@ internal sealed class DriveMappingTests
 	/// <remarks>This test verifies that when a wildcard exclude is provided,
 	/// the expansion process replaces the wildcard entry with all files
 	/// matching the pattern in the specified directory. Only files that match
-	/// the wildcard are included in the result, ensuring accurate exclusion
-	/// behavior.</remarks>
+	/// the wildcard are included in the result, ensuring
+	/// accurate exclusion behavior.</remarks>
 	[Test]
 	public void ExpandWildCardExcludesWildcardFileExpands()
 	{
@@ -201,8 +201,8 @@ internal sealed class DriveMappingTests
 	/// <remarks>This test verifies that when a wildcard exclude is provided,
 	/// the expansion process replaces the wildcard entry with all files
 	/// matching the pattern in the specified directory. Only files that match
-	/// the wildcard are included in the result, ensuring accurate exclusion
-	/// behavior.</remarks>
+	/// the wildcard are included in the result, ensuring
+	/// accurate exclusion behavior.</remarks>
 	[Test]
 	public void ExpandWildcardExcludesFileExpands()
 	{
@@ -225,15 +225,12 @@ internal sealed class DriveMappingTests
 	}
 
 	/// <summary>
-	/// Verifies that expanding a global exclude wildcard with no matching
-	/// files does not remove the original exclude
-	/// entry.
+	/// Verifies that a wildcard exclusion with no matching files is omitted
+	/// from the expanded collection.
 	/// </summary>
-	/// <remarks>This test ensures that when a wildcard exclude is applied to a
-	/// directory containing no files that match the pattern, the original
-	/// exclude entry remains in the result. It validates that the method
-	/// correctly handles cases where the wildcard expansion yields no matches,
-	/// preserving the intended exclusion behavior.</remarks>
+	/// <remarks>The temporary directory contains no matching files. The
+	/// resulting collection must be empty because wildcard entries are replaced
+	/// only by their matches.</remarks>
 	[Test]
 	public void ExpandWildCardExcludesWildcardNoMatches()
 	{
@@ -250,14 +247,12 @@ internal sealed class DriveMappingTests
 	}
 
 	/// <summary>
-	/// Verifies that expanding an exclude wildcard with no matching files
-	/// does not remove the original exclude entry.
+	/// Verifies that a wildcard exclusion with no matching files is omitted
+	/// from the expanded collection.
 	/// </summary>
-	/// <remarks>This test ensures that when a wildcard exclude is applied to a
-	/// directory containing no files that match the pattern, the original
-	/// exclude entry remains in the result. It validates that the method
-	/// correctly handles cases where the wildcard expansion yields no matches,
-	/// preserving the intended exclusion behavior.</remarks>
+	/// <remarks>The temporary directory contains no matching files. The
+	/// resulting collection must be empty because wildcard entries are replaced
+	/// only by their matches.</remarks>
 	[Test]
 	public void ExpandWildcardExcludesNoMatches()
 	{
@@ -278,13 +273,12 @@ internal sealed class DriveMappingTests
 	// ------------------------------------------------------------------------
 
 	/// <summary>
-	/// Verifies that the ExpandExcludes method returns an empty list when the
-	/// excludes list is null.
+	/// Verifies that ExpandExcludes returns an empty collection for a newly
+	/// constructed mapping with no exclusions.
 	/// </summary>
-	/// <remarks>This test uses reflection to simulate a null excludes list,
-	/// which cannot be achieved through the public API. It ensures that
-	/// ExpandExcludes handles the null condition gracefully by returning an
-	/// empty list instead of null.</remarks>
+	/// <remarks>The constructor initializes the exclusion collection. This test
+	/// exercises that empty collection through the public API; it does not use
+	/// reflection or exercise the null branch.</remarks>
 	[Test]
 	public void ExpandExcludesNullExcludeList()
 	{
@@ -336,8 +330,8 @@ internal sealed class DriveMappingTests
 	/// <remarks>This test ensures that when an exclusion entry uses a wildcard
 	/// pattern, the method expands it to include each file that matches the
 	/// pattern. It checks that the resulting exclusion list contains the
-	/// expected number of files and that all files meet the criteria defined
-	/// by the wildcard. Use this test to confirm correct handling of
+	/// expected number of files and that all files meet the criteria defined by
+	/// the wildcard. Use this test to confirm correct handling of
 	/// wildcard-based exclusions in directory mappings.</remarks>
 	[Test]
 	public void ExpandExcludesWildcardFileExpands()
@@ -533,7 +527,8 @@ internal sealed class DriveMappingTests
 	}
 
 	/// <summary>
-	/// Same stale-index scenario exercised via the static ExpandGlobalExcludes.
+	/// Verifies that wildcard expansion preserves an earlier non-wildcard entry
+	/// through the static ExpandWildCardExcludes method.
 	/// </summary>
 	[Test]
 	public void ExpandExcludesMultipleWildcards()
@@ -656,7 +651,8 @@ internal sealed class DriveMappingTests
 	}
 
 	/// <summary>
-	/// Same stale-index scenario exercised via the static ExpandGlobalExcludes.
+	/// Verifies that wildcard expansion preserves an earlier non-wildcard entry
+	/// through the static ExpandWildCardExcludes method.
 	/// </summary>
 	[Test]
 	public void ExpandWildCardExcludesMultipleWildcards()

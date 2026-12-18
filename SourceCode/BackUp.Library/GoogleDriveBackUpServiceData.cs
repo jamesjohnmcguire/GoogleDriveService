@@ -9,12 +9,9 @@ namespace DigitalZenWorks.BackUp.Library;
 /// <summary>
 /// Google Drive back up service data.
 /// </summary>
-/// <remarks>
-/// Initializes a new instance of the <see
-/// cref="GoogleDriveBackUpServiceData"/> class.
-/// </remarks>
-/// <param name="serviceAccountJsonFile">The service account
-/// json file.</param>
+/// <remarks>Initializes a new instance of the
+/// <see cref="GoogleDriveBackUpServiceData"/> class.</remarks>
+/// <param name="serviceAccountJsonFile">The service account json file.</param>
 /// <param name="parentId">The parent folder id.</param>
 public class GoogleDriveBackUpServiceData(
 	string serviceAccountJsonFile, string parentId) : IBackUpServiceData

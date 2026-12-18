@@ -48,8 +48,7 @@ internal static class Commands
 	/// <summary>
 	/// Show help.
 	/// </summary>
-	/// <param name="additionalMessage">An additional message,
-	/// if any.</param>
+	/// <param name="additionalMessage">An additional message, if any.</param>
 	public static void ShowHelp(string additionalMessage = null)
 	{
 		FileVersionInfo fileVersionInfo =
