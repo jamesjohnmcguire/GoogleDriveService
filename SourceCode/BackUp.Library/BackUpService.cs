@@ -26,7 +26,8 @@ public class BackUpService(ILogger<BackUpService> logger = null)
 	private string path;
 
 	/// <summary>
-	/// Gets or sets whether to skip removing abandoned remote items.
+	/// Gets or sets a value indicating whether to skip removing
+	/// abandoned remote items.
 	/// </summary>
 	public bool IgnoreAbandoned { get; set; }
 

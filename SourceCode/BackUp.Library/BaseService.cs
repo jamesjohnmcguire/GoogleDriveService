@@ -32,7 +32,8 @@ public abstract class BaseService(
 	public Account Account { get => account; }
 
 	/// <summary>
-	/// Gets or sets whether to skip removing abandoned remote items.
+	/// Gets or sets a value indicating whether to skip removing
+	/// abandoned remote items.
 	/// </summary>
 	public bool IgnoreAbandoned { get; set; }
 

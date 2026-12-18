@@ -20,7 +20,8 @@ public class Exclude(string? path, bool keepOnRemote)
 	public string? Path { get; set; } = path;
 
 	/// <summary>
-	/// Gets or sets whether to keep the excluded item on the remote service.
+	/// Gets or sets a value indicating whether to keep the excluded
+	/// item on the remote service.
 	/// </summary>
 	public bool KeepOnRemote { get; set; } = keepOnRemote;
 }
